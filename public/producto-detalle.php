@@ -1,27 +1,75 @@
-<html>
-    <head>
-        <title>Tienda Tec</title>
+<?php
+declare(strict_types=1);
+
+require_once __DIR__ . '/../src/datos/RepositorioProductos.php';
+require_once __DIR__ . '/../src/utilidades/vistas.php';
+
+$repositorio = new RepositorioProductos(__DIR__ . '/../datos/datos.json');
+$idSolicitado = (int) filter_var($_GET['id'] ?? '', FILTER_VALIDATE_INT);
+
+$productoEncontrado = true;
+try {
+    $producto = $repositorio->buscarPorId($idSolicitado);
+} catch (OutOfBoundsException $error) {
+    $productoEncontrado = false;
+    http_response_code(404);
+}
+
+$tituloPagina = $productoEncontrado
+    ? $producto->obtenerNombre()
+    : 'Producto no encontrado';
+?>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tienda Tec - <?= escapar($tituloPagina) ?></title>
+    <link rel="stylesheet" href="assets/css/estilos.css">
 </head>
 <body>
     <header>
-        <h1>Detalle productos</h1>
+        <h1><?= $productoEncontrado ? 'Detalle de producto' : 'Producto no encontrado' ?></h1>
         <nav>
-            <a href="index.php">Inicio </a>
-            <a href="productos.php">Catalogo</a>
-            <a href="contacto.php">Contacto </a>
+            <ul>
+                <li><a href="index.php">Inicio</a></li>
+                <li><a href="productos.php" aria-current="true">Catálogo</a></li>
+                <li><a href="agregar-producto.php">Agregar producto</a></li>
+                <li><a href="contacto.php">Contacto</a></li>
+            </ul>
         </nav>
     </header>
     <main>
-         <article>
-                <h3>Teclado mecanico</h3>
-                <p>Categoria: Perifericos</p>
-                <p>Precio: $800</p>
+        <nav class="migas" aria-label="Ruta de navegación">
+            <ol>
+                <li><a href="index.php">Inicio</a></li>
+                <li><a href="productos.php">Catálogo</a></li>
+                <li aria-current="page"><?= escapar($tituloPagina) ?></li>
+            </ol>
+        </nav>
+
+        <?php if ($productoEncontrado): ?>
+            <article>
+                <img src="<?= escapar($producto->obtenerImagen()) ?>" width="100" height="100" alt="Foto de <?= escapar($producto->obtenerNombre()) ?>">
+                <div class="tarjetas-productos-info">
+                    <h2><?= escapar($producto->obtenerNombre()) ?></h2>
+                    <p class="etiqueta-categoria">Categoría: <?= escapar($producto->obtenerCategoria()->obtenerNombre()) ?></p>
+                    <p class="texto-secundario"><?= escapar($producto->obtenerDescripcion()) ?></p>
+                    <p class="tarjeta-producto-precio">Precio: <?= escapar($producto->obtenerPrecioFormateado()) ?></p>
+                    <?php mostrarDisponibilidad($producto); ?>
+                    <a class="enlace-detalle" href="productos.php">&larr; Volver al catálogo</a>
+                </div>
             </article>
-        
+        <?php else: ?>
+            <section>
+                <h2>No encontramos ese producto</h2>
+                <p>El producto con id <?= $idSolicitado ?> no existe o ya no está disponible.</p>
+                <a class="boton-agregar" href="productos.php">Volver al catálogo</a>
+            </section>
+        <?php endif; ?>
     </main>
     <footer>
         <p>&copy; 2026 Tienda Tec BTS pave the way</p>
     </footer>
 </body>
 </html>
-

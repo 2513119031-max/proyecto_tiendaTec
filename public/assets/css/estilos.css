@@ -1,90 +1,127 @@
 :root {
     --color-primario: #1E3A5F;
-    --color-acento: #2E86AB;
+    --color-acento: #1f6a8a;
     --color-texto: #212529;
+    --color-texto-suave: #495057;
     --color-fondo: #f5f7fa;
     --fuente-base: "Segoe UI", Arial, sans-serif;
     --espaciado-base: 8px;
     --columnas-catalogo: 2;
-
 }
 
-*, *::before, *::after{
+*, *::before, *::after {
     box-sizing: border-box;
 }
 
-body{
+body {
     margin: 0;
     font-family: var(--fuente-base);
     color: var(--color-texto);
     background-color: var(--color-fondo);
-
 }
-main{
+
+main {
     padding: 0 24px;
-    
-    
 }
 
-header{
+
+header {
     background-color: var(--color-primario);
     color: white;
-    padding: calc(var(--espaciado-base)*2);
+    padding: calc(var(--espaciado-base) * 2);
     display: flex;
+    flex-wrap: wrap;
+    gap: calc(var(--espaciado-base) * 2);
     justify-content: space-between;
     align-items: center;
-    
 }
-nav ul{
-    list-style:none;
-    display:flex;
-    gap: calc(var(--espaciado-base)*2);
+
+header h1 {
+    margin: 0;
+}
+
+header nav ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: calc(var(--espaciado-base) * 2);
     margin: 0;
     padding: 0;
 }
-nav a{
+
+header nav a {
     color: white;
     text-decoration: none;
-    font-weight: bold ;
+    font-weight: bold;
 }
 
-nav a:hover{
-    color: var(--color-acento);
+
+header nav a:hover {
     text-decoration: underline;
-    
 }
-.tarjetas-productos{
+
+
+header nav a[aria-current] {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+
+.migas ol {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espaciado-base);
+    margin: calc(var(--espaciado-base) * 2) 0;
+    padding: 0;
+    color: var(--color-texto-suave);
+}
+
+.migas li + li::before {
+    content: "›";
+    margin-right: var(--espaciado-base);
+}
+
+.migas a {
+    color: var(--color-acento);
+}
+
+
+.tarjetas-productos {
     display: grid;
     grid-template-columns: repeat(var(--columnas-catalogo), 1fr);
-    gap: 16px ;
-
+    gap: 16px;
 }
-article{
+
+article {
     display: flex;
     align-items: center;
-    gap: 16 px;
-    padding: calc(var(--espaciado-base)*2);
+    gap: 16px;
+    padding: calc(var(--espaciado-base) * 2);
     background-color: white;
     border: 1px solid #d9dee3;
     border-radius: 4px;
-    margin-bottom: calc(var(--espaciado-base)*2);
-    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    margin-bottom: calc(var(--espaciado-base) * 2);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
 }
-article img{
+
+article img {
     width: 100px;
     height: 100px;
     object-fit: cover;
     flex-shrink: 0;
     margin-bottom: 0;
 }
-.tarjetas-productos-info{
+
+.tarjetas-productos-info {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     gap: 6px;
-
+    min-width: 0;
 }
-.etiqueta-categoria{
+
+.etiqueta-categoria {
     display: inline-block;
     background-color: var(--color-fondo);
     color: var(--color-acento);
@@ -92,45 +129,153 @@ article img{
     padding: 2px 8px;
     border-radius: 12px;
     margin-bottom: var(--espaciado-base);
-
 }
-.enlace-detalle{
+
+.enlace-detalle {
     display: inline-block;
     margin-top: auto;
     color: var(--color-acento);
     font-weight: bold;
     text-decoration: none;
 }
-.enlace-detalle:hover{
+
+.enlace-detalle:hover {
     text-decoration: underline;
 }
-.tarjeta-producto-precio{
+
+.tarjeta-producto-precio {
     font-size: 1.25rem;
     font-weight: bold;
     color: var(--color-primario);
 }
-p, .texto-secundario{
+
+
+.solo-lectores {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+/* ---------- Texto y encabezados ---------- */
+p, .texto-secundario {
     font-size: 1rem;
     line-height: 1.5;
 }
-.boton-agregar{
-    display: inline-block;
-    margin-top:calc(var(--espaciado-base)*2) ;
-    margin-bottom: calc(var(--espaciado-base)*2);
-    padding: var(--espaciado-base)calc(var(--espaciado-base)*2);
-    background-color: var(--color-acento);
-    color:white;
-    font-weight: bold;
-    text-decoration: none;
-    border-radius: 4px;
-}
-.boton-agregar:hover{
-    background-color: var(--color-primario);
-}
-h1{
+
+h1 {
     font-size: 1.75rem;
 }
-h2{
+
+h2 {
     font-size: 1.1rem;
     margin: 0 0 4px 0;
 }
+
+/* ---------- Botones ---------- */
+.boton-agregar {
+    display: inline-block;
+    margin-top: calc(var(--espaciado-base) * 2);
+    margin-bottom: calc(var(--espaciado-base) * 2);
+    padding: var(--espaciado-base) calc(var(--espaciado-base) * 2);
+    background-color: var(--color-acento);
+    color: white;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: bold;
+    text-decoration: none;
+    border: 0;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.boton-agregar:hover {
+    background-color: var(--color-primario);
+}
+
+/* ---------- Formulario ---------- */
+.campo {
+    margin-bottom: calc(var(--espaciado-base) * 2);
+}
+
+.campo label,
+.campo input,
+.campo select,
+.campo small {
+    display: block;
+}
+
+.campo label {
+    font-weight: bold;
+    margin-bottom: 4px;
+}
+
+.campo input,
+.campo select {
+    width: 100%;
+    max-width: 400px;
+    padding: var(--espaciado-base);
+    font-family: inherit;
+    font-size: 1rem;
+    border: 1px solid #6c757d;
+    border-radius: 4px;
+    background-color: white;
+}
+
+.campo small {
+    margin-top: 4px;
+    color: var(--color-texto-suave);
+}
+
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 3px solid var(--color-acento);
+    outline-offset: 2px;
+}
+
+header nav a:focus-visible {
+    outline-color: white;
+}
+
+
+footer {
+    margin-top: calc(var(--espaciado-base) * 3);
+    padding: calc(var(--espaciado-base) * 2) 24px;
+    border-top: 1px solid #d9dee3;
+    color: var(--color-texto-suave);
+}
+
+footer p {
+    margin: 0;
+}
+
+
+@media (max-width: 600px) {
+    :root {
+        --columnas-catalogo: 1;
+    }
+
+    main {
+        padding: 0 16px;
+    }
+}
+header nav a,
+.migas a,
+.enlace-detalle,
+.boton-agregar {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+}
+
+.campo input,
+.campo select {
+    min-height: 44px;
+}
+.disponibilidad { font-weight: bold; margin: 0; }
+.disponible { color: #146c43; }
+.agotado { color: #b02a37; }

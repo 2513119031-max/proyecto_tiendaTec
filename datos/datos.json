@@ -1,18 +1,56 @@
 [
-  {
-    "id": 1,
-    "nombre": "Mouse inalambrico",
-    "categoria": "Perifericos",
-    "precio": 200,
-    "descripcion": "Mouse inalambrico bien chidoris ",
-    "stock":25
-  } ,
-  {
-    "id": 2,
-    "nombre": "Teclado Mecanico",
-    "categoria": "Perifericos",
-    "precio": 800,
-    "descripcion": "Teclado bien chidoris ",
-    "stock":12
-  }  
+    {
+        "id": 1,
+        "nombre": "Mouse inalámbrico",
+        "categoria": "Periféricos",
+        "precio": 200.00,
+        "descripcion": "Mouse ergonómico con conexión inalámbrica.",
+        "stock": 12,
+        "imagen": "https://placehold.co/200x150?text=Mouse"
+    },
+    {
+        "id": 2,
+        "nombre": "Teclado mecánico",
+        "categoria": "Periféricos",
+        "precio": 800.00,
+        "descripcion": "Teclado con switches mecánicos y retroiluminación.",
+        "stock": 5,
+        "imagen": "https://placehold.co/200x150?text=Teclado"
+    },
+    {
+        "id": 3,
+        "nombre": "Audífonos con micrófono",
+        "categoria": "Audio",
+        "precio": 450.00,
+        "descripcion": "Audífonos de diadema con micrófono integrado.",
+        "stock": 8,
+        "imagen": "https://placehold.co/200x150?text=Audifonos"
+    },
+    {
+        "id": 4,
+        "nombre": "Bocina Bluetooth",
+        "categoria": "Audio",
+        "precio": 780.00,
+        "descripcion": "Bocina portátil con ocho horas de batería.",
+        "stock": 0,
+        "imagen": "https://placehold.co/200x150?text=Bocina"
+    },
+    {
+        "id": 5,
+        "nombre": "Cámara web HD",
+        "categoria": "Periféricos",
+        "precio": 350.00,
+        "descripcion": "Cámara web con resolución HD para videollamadas.",
+        "stock": 6,
+        "imagen": "https://placehold.co/200x150?text=Camara"
+    },
+    {
+        "id": 6,
+        "nombre": "Micrófono USB",
+        "categoria": "Audio",
+        "precio": 620.00,
+        "descripcion": "Micrófono de condensador con conexión USB.",
+        "stock": 3,
+        "imagen": "https://placehold.co/200x150?text=Microfono"
+    }
 ]

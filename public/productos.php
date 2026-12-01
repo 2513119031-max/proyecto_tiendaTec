@@ -1,66 +1,38 @@
-<html>
-    <head>
-        <title>Tienda Tec</title>
-        <link rel="stylesheet" href="assets/css/estilos.css">
+<?php
+declare(strict_types=1);
 
+require_once __DIR__ . '/../src/datos/RepositorioProductos.php';
+require_once __DIR__ . '/../src/utilidades/vistas.php';
+
+$repositorio = new RepositorioProductos(__DIR__ . '/../datos/datos.json');
+$productos = $repositorio->obtenerTodos();
+?>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tienda Tec - Catálogo</title>
+    <link rel="stylesheet" href="assets/css/estilos.css">
 </head>
 <body>
     <header>
-        <h1>Productos</h1>
-         <nav>
+        <h1>Catálogo</h1>
+        <nav>
             <ul>
-                <li><a href="index.php">Inicio </a></li>
-                <li><a href="productos.php">Catalogo</a></li>
-                <li><a href="contacto.php">Contacto </a></li>
+                <li><a href="index.php">Inicio</a></li>
+                <li><a href="productos.php" aria-current="page">Catálogo</a></li>
+                <li><a href="agregar-producto.php">Agregar producto</a></li>
+                <li><a href="contacto.php">Contacto</a></li>
             </ul>
-           
         </nav>
     </header>
     <main>
-        <h2>Catalogo</h2>
         <a href="agregar-producto.php" class="boton-agregar">Agregar producto +</a>
         <section class="tarjetas-productos">
-            <article>
-                <img src="https://placehold.co/200X150" alt="Detalle de foto">
-                <div class="tarjetas-productos-info">
-                    <h3>Mouse Inalambrico</h3>
-                    <p class="etiqueta-categoria">Categoria: Perifericos</p>
-                    <p class="texto-secundario">Texto secundario o de detalle del producto</p>
-                    <p class="tarjeta-producto-precio">Precio: $200</p>
-                    <a class="enlace-detalle" href="producto-detalle.php?id=1">Ver detalle</a>
-                </div>
-            </article>
-             <article>
-                <img src="https://placehold.co/200X150" alt="Detalle de foto">
-                <div class="tarjetas-productos-info">
-                    <h3>Mouse Inalambrico</h3>
-                    <p class="etiqueta-categoria">Categoria: Perifericos</p>
-                    <p class="texto-secundario">Texto secundario o de detalle del producto</p>
-                    <p class="tarjeta-producto-precio">Precio: $200</p>
-                    <a class="enlace-detalle" href="producto-detalle.php?id=1">Ver detalle</a>
-                </div>
-            </article>
-             <article>
-                <img src="https://placehold.co/200X150" alt="Detalle de foto">
-                <div class="tarjetas-productos-info">
-                    <h3>Mouse Inalambrico</h3>
-                    <p class="etiqueta-categoria">Categoria: Perifericos</p>
-                    <p class="texto-secundario">Texto secundario o de detalle del producto</p>
-                    <p class="tarjeta-producto-precio">Precio: $200</p>
-                    <a class="enlace-detalle" href="producto-detalle.php?id=1">Ver detalle</a>
-                </div>
-            </article>
-             <article>
-                <img src="https://placehold.co/200X150" alt="Detalle de foto">
-                <div class="tarjetas-productos-info">
-                    <h3>Mouse Inalambrico</h3>
-                    <p class="etiqueta-categoria">Categoria: Perifericos</p>
-                    <p class="texto-secundario">Texto secundario o de detalle del producto</p>
-                    <p class="tarjeta-producto-precio">Precio: $200</p>
-                    <a class="enlace-detalle" href="producto-detalle.php?id=1">Ver detalle</a>
-                </div>
-            </article>
-        
+            <?php foreach ($productos as $producto): ?>
+                <?php mostrarTarjetaProducto($producto); ?>
+            <?php endforeach; ?>
         </section>
     </main>
     <footer>
@@ -68,4 +40,3 @@
     </footer>
 </body>
 </html>
-
