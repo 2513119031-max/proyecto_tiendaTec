@@ -1,0 +1,9 @@
+## Laboratorio de integridad — U3S08
+
+| # | Qué provoqué | Error (número y mensaje) | Regla de mi esquema que lo causó | Qué habría pasado con mi datos.json |
+|---|---|---|---|---|
+| 1 | Ítem con categoría inexistente | 1452: Cannot add or update a child row: a foreign key constraint fails (`proyecto`.`productos`, CONSTRAINT `fk_productos_categoria` FOREIGN KEY (`categoria_id`) REFERENCES `categorias` (`id`)) | `fk_productos_categoria`: `categoria_id` debe existir en `categorias`. | Se habría guardado un producto con una categoría inventada y nadie lo habría notado. |
+| 2 | Categoría con nombre repetido | 1062: Duplicate entry 'Audio' for key 'categorias.uq_categorias_nombre' | `uq_categorias_nombre`: el nombre de una categoría es UNIQUE. | Podría haber dos categorías "Audio", o "Audio" y "audio" tratadas como distintas, sin ningún aviso. |
+| 3 | Borrar una categoría con ítems | 1451: Cannot delete or update a parent row: a foreign key constraint fails (`proyecto`.`productos`, CONSTRAINT `fk_productos_categoria` FOREIGN KEY (`categoria_id`) REFERENCES `categorias` (`id`)) | `fk_productos_categoria`: Periféricos tiene productos que dependen de ella. | Se podría haber borrado la categoría y los productos habrían quedado apuntando a algo que ya no existe. |
+| 4 | Ítem sin descripción | 1364: Field 'descripcion' doesn't have a default value | `NOT NULL` sin `DEFAULT` en `descripcion`. | Un producto sin descripción se habría guardado y la tarjeta se habría mostrado con un hueco. |
+| 5 | Consulta con tabla mal escrita | 1146: Table 'proyecto.prodcutos' doesn't exist | La tabla se llama `productos`; la base no acepta nombres que no existen. | En el JSON, una clave mal escrita devuelve vacío o `null` sin error; la base avisa de inmediato. |
