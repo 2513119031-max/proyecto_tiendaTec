@@ -1,23 +1,34 @@
 <?php
 declare(strict_types=1);
 
-require_once __DIR__ . '/../src/datos/RepositorioProductos.php';
+require_once __DIR__ . '/../src/datos/conectar.php';
+require_once __DIR__ . '/../src/datos/ProductoDAO.php';
 require_once __DIR__ . '/../src/utilidades/vistas.php';
 
-$repositorio = new RepositorioProductos(__DIR__ . '/../datos/datos.json');
 $idSolicitado = (int) filter_var($_GET['id'] ?? '', FILTER_VALIDATE_INT);
 
 $productoEncontrado = true;
+$servicioDisponible = true;
 try {
-    $producto = $repositorio->buscarPorId($idSolicitado);
+    $producto = (new ProductoDAO(conectar()))->buscarPorId($idSolicitado);
 } catch (OutOfBoundsException $error) {
     $productoEncontrado = false;
     http_response_code(404);
+} catch (AccesoDatosException $error) {
+    $servicioDisponible = false;
+    marcarServicioNoDisponible();
 }
 
-$tituloPagina = $productoEncontrado
-    ? $producto->obtenerNombre()
-    : 'Producto no encontrado';
+if (!$servicioDisponible) {
+    $tituloPagina = 'Catálogo no disponible';
+    $encabezado = 'Catálogo no disponible';
+} elseif ($productoEncontrado) {
+    $tituloPagina = $producto->obtenerNombre();
+    $encabezado = 'Detalle de producto';
+} else {
+    $tituloPagina = 'Producto no encontrado';
+    $encabezado = 'Producto no encontrado';
+}
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -29,7 +40,7 @@ $tituloPagina = $productoEncontrado
 </head>
 <body>
     <header>
-        <h1><?= $productoEncontrado ? 'Detalle de producto' : 'Producto no encontrado' ?></h1>
+        <h1><?= escapar($encabezado) ?></h1>
         <nav>
             <ul>
                 <li><a href="index.php">Inicio</a></li>
@@ -48,7 +59,9 @@ $tituloPagina = $productoEncontrado
             </ol>
         </nav>
 
-        <?php if ($productoEncontrado): ?>
+        <?php if (!$servicioDisponible): ?>
+            <?php mostrarAvisoServicio(); ?>
+        <?php elseif ($productoEncontrado): ?>
             <article>
                 <img src="<?= escapar($producto->obtenerImagen()) ?>" width="100" height="100" alt="Foto de <?= escapar($producto->obtenerNombre()) ?>">
                 <div class="tarjetas-productos-info">
@@ -63,7 +76,7 @@ $tituloPagina = $productoEncontrado
         <?php else: ?>
             <section>
                 <h2>No encontramos ese producto</h2>
-                <p>El producto con id <?= $idSolicitado ?> no existe o ya no está disponible.</p>
+                <p>El producto que buscas no existe o ya no está disponible.</p>
                 <a class="boton-agregar" href="productos.php">Volver al catálogo</a>
             </section>
         <?php endif; ?>

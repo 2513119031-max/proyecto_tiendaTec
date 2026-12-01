@@ -3,6 +3,7 @@
     --color-acento: #1f6a8a;
     --color-texto: #212529;
     --color-texto-suave: #495057;
+    --color-error: #b02a37;
     --color-fondo: #f5f7fa;
     --fuente-base: "Segoe UI", Arial, sans-serif;
     --espaciado-base: 8px;
@@ -23,7 +24,6 @@ body {
 main {
     padding: 0 24px;
 }
-
 
 header {
     background-color: var(--color-primario);
@@ -55,17 +55,14 @@ header nav a {
     font-weight: bold;
 }
 
-
 header nav a:hover {
     text-decoration: underline;
 }
-
 
 header nav a[aria-current] {
     text-decoration: underline;
     text-underline-offset: 4px;
 }
-
 
 .migas ol {
     list-style: none;
@@ -85,7 +82,6 @@ header nav a[aria-current] {
 .migas a {
     color: var(--color-acento);
 }
-
 
 .tarjetas-productos {
     display: grid;
@@ -149,6 +145,18 @@ article img {
     color: var(--color-primario);
 }
 
+.disponibilidad {
+    font-weight: bold;
+    margin: 0;
+}
+
+.disponible {
+    color: #146c43;
+}
+
+.agotado {
+    color: var(--color-error);
+}
 
 .solo-lectores {
     position: absolute;
@@ -158,7 +166,6 @@ article img {
     clip-path: inset(50%);
 }
 
-/* ---------- Texto y encabezados ---------- */
 p, .texto-secundario {
     font-size: 1rem;
     line-height: 1.5;
@@ -173,7 +180,6 @@ h2 {
     margin: 0 0 4px 0;
 }
 
-/* ---------- Botones ---------- */
 .boton-agregar {
     display: inline-block;
     margin-top: calc(var(--espaciado-base) * 2);
@@ -194,7 +200,6 @@ h2 {
     background-color: var(--color-primario);
 }
 
-/* ---------- Formulario ---------- */
 .campo {
     margin-bottom: calc(var(--espaciado-base) * 2);
 }
@@ -212,7 +217,8 @@ h2 {
 }
 
 .campo input,
-.campo select {
+.campo select,
+.busqueda input {
     width: 100%;
     max-width: 400px;
     padding: var(--espaciado-base);
@@ -228,6 +234,29 @@ h2 {
     color: var(--color-texto-suave);
 }
 
+.busqueda {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 1rem 0;
+}
+
+.busqueda label {
+    font-weight: bold;
+}
+
+.busqueda .boton-agregar {
+    margin: 0;
+}
+
+.aviso-servicio {
+    padding: 1rem;
+    border: 1px solid var(--color-error);
+    border-radius: 8px;
+    color: var(--color-error);
+    background-color: #fff;
+}
 
 a:focus-visible,
 button:focus-visible,
@@ -241,6 +270,21 @@ header nav a:focus-visible {
     outline-color: white;
 }
 
+header nav a,
+.migas a,
+.enlace-detalle,
+.boton-agregar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+}
+
+.campo input,
+.campo select,
+.busqueda input {
+    min-height: 44px;
+}
 
 footer {
     margin-top: calc(var(--espaciado-base) * 3);
@@ -253,7 +297,6 @@ footer p {
     margin: 0;
 }
 
-
 @media (max-width: 600px) {
     :root {
         --columnas-catalogo: 1;
@@ -263,19 +306,3 @@ footer p {
         padding: 0 16px;
     }
 }
-header nav a,
-.migas a,
-.enlace-detalle,
-.boton-agregar {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-}
-
-.campo input,
-.campo select {
-    min-height: 44px;
-}
-.disponibilidad { font-weight: bold; margin: 0; }
-.disponible { color: #146c43; }
-.agotado { color: #b02a37; }

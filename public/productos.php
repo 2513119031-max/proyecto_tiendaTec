@@ -1,11 +1,21 @@
 <?php
 declare(strict_types=1);
 
-require_once __DIR__ . '/../src/datos/RepositorioProductos.php';
+require_once __DIR__ . '/../src/datos/conectar.php';
+require_once __DIR__ . '/../src/datos/ProductoDAO.php';
 require_once __DIR__ . '/../src/utilidades/vistas.php';
 
-$repositorio = new RepositorioProductos(__DIR__ . '/../datos/datos.json');
-$productos = $repositorio->obtenerTodos();
+$busqueda = trim((string) ($_GET['q'] ?? ''));
+$productos = [];
+$servicioDisponible = true;
+
+try {
+    $dao = new ProductoDAO(conectar());
+    $productos = $busqueda === '' ? $dao->obtenerTodos() : $dao->buscarPorNombre($busqueda);
+} catch (AccesoDatosException $error) {
+    $servicioDisponible = false;
+    marcarServicioNoDisponible();
+}
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -29,11 +39,24 @@ $productos = $repositorio->obtenerTodos();
     </header>
     <main>
         <a href="agregar-producto.php" class="boton-agregar">Agregar producto +</a>
+
+        <form class="busqueda" method="get" action="productos.php" role="search">
+            <label for="q">Buscar por nombre:</label>
+            <input type="search" name="q" id="q" value="<?= escapar($busqueda) ?>">
+            <button type="submit" class="boton-agregar">Buscar</button>
+        </form>
+
+        <?php if (!$servicioDisponible): ?>
+            <?php mostrarAvisoServicio(); ?>
+        <?php elseif ($productos === []): ?>
+            <p>No encontramos productos con ese nombre.</p>
+        <?php else: ?>
         <section class="tarjetas-productos">
             <?php foreach ($productos as $producto): ?>
                 <?php mostrarTarjetaProducto($producto); ?>
             <?php endforeach; ?>
         </section>
+        <?php endif; ?>
     </main>
     <footer>
         <p>&copy; 2026 Tienda Tec BTS pave the way</p>

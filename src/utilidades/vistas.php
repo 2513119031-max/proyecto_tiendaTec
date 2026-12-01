@@ -3,7 +3,6 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../modelos/Producto.php';
 
-
 function escapar(string $texto): string
 {
     return htmlspecialchars($texto, ENT_QUOTES, 'UTF-8');
@@ -37,4 +36,14 @@ function mostrarDisponibilidad(Producto $producto): void
     }
 
     echo '<p class="disponibilidad agotado">Agotado</p>';
+}
+
+function marcarServicioNoDisponible(): void
+{
+    http_response_code(503);
+}
+
+function mostrarAvisoServicio(): void
+{
+    echo '<p class="aviso-servicio" role="alert">El catálogo no está disponible por el momento. Intenta de nuevo en unos minutos.</p>';
 }

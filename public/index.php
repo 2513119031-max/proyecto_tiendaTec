@@ -1,11 +1,19 @@
 <?php
 declare(strict_types=1);
 
-require_once __DIR__ . '/../src/datos/RepositorioProductos.php';
+require_once __DIR__ . '/../src/datos/conectar.php';
+require_once __DIR__ . '/../src/datos/ProductoDAO.php';
 require_once __DIR__ . '/../src/utilidades/vistas.php';
 
-$repositorio = new RepositorioProductos(__DIR__ . '/../datos/datos.json');
-$destacados = array_slice($repositorio->obtenerTodos(), 0, 3);
+$destacados = [];
+$servicioDisponible = true;
+
+try {
+    $destacados = array_slice((new ProductoDAO(conectar()))->obtenerTodos(), 0, 3);
+} catch (AccesoDatosException $error) {
+    $servicioDisponible = false;
+    marcarServicioNoDisponible();
+}
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -32,12 +40,16 @@ $destacados = array_slice($repositorio->obtenerTodos(), 0, 3);
             <h2>Productos destacados</h2>
             <p>Encuentra los mejores productos.</p>
         </section>
+        <?php if ($servicioDisponible): ?>
         <section class="tarjetas-productos">
             <?php foreach ($destacados as $producto): ?>
                 <?php mostrarTarjetaProducto($producto, 3); ?>
             <?php endforeach; ?>
         </section>
         <a href="productos.php" class="boton-agregar">Ver catálogo</a>
+        <?php else: ?>
+            <?php mostrarAvisoServicio(); ?>
+        <?php endif; ?>
     </main>
     <footer>
         <p>&copy; 2026 Tienda Tec BTS pave the way</p>
